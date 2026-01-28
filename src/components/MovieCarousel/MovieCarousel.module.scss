@@ -1,0 +1,155 @@
+.carouselContainer {
+  margin-bottom: 3rem;
+  position: relative;
+
+  &:hover {
+    .carouselControls {
+      opacity: 1;
+    }
+  }
+
+  .carouselHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 0 1rem;
+
+    .carouselTitle {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: white;
+      margin: 0;
+    }
+
+    .carouselControls {
+      display: flex;
+      gap: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+
+      .controlButton {
+        background: rgba(0, 0, 0, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: white;
+        font-size: 1rem;
+        transition: all 0.3s;
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.9);
+          border-color: white;
+          transform: scale(1.1);
+        }
+
+        &:disabled {
+          opacity: 0.3;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+
+  .carouselWrapper {
+    position: relative;
+    padding: 0 1rem;
+
+    .carousel {
+      position: relative;
+
+      :global(.slick-list) {
+        overflow: visible;
+        margin: 0 -0.5rem;
+      }
+
+      :global(.slick-slide) {
+        padding: 0 0.5rem;
+        transition: transform 0.3s;
+
+        > div {
+          height: 100%;
+        }
+      }
+
+      :global(.slick-track) {
+        display: flex;
+      }
+    }
+  }
+
+  .loadingGrid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+    padding: 0 1rem;
+
+    @media (max-width: 1400px) {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    @media (max-width: 1200px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (max-width: 992px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 576px) {
+      grid-template-columns: 1fr;
+    }
+
+    .skeletonCard {
+      background: #2a2a2a;
+      border-radius: 8px;
+      overflow: hidden;
+      animation: pulse 1.5s ease-in-out infinite;
+
+      .skeletonPoster {
+        width: 100%;
+        padding-top: 150%;
+        background: #3a3a3a;
+      }
+
+      .skeletonTitle {
+        height: 20px;
+        background: #3a3a3a;
+        margin: 1rem;
+        border-radius: 4px;
+      }
+
+      .skeletonOverview {
+        height: 40px;
+        background: #3a3a3a;
+        margin: 0 1rem 1rem;
+        border-radius: 4px;
+      }
+    }
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+.slide {
+  height: 100%;
+}

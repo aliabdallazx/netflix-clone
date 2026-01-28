@@ -1,0 +1,172 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  background: transparent;
+  transition: all 0.3s ease;
+
+  &.scrolled {
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 4%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .leftSection {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+
+    .logo {
+      height: 2.5rem;
+      width: auto;
+      cursor: pointer;
+    }
+
+    .nav {
+      display: flex;
+      gap: 1.5rem;
+
+      @media (max-width: 1024px) {
+        display: none;
+      }
+
+      a {
+        color: #e5e5e5;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.3s;
+        white-space: nowrap;
+
+        &:hover {
+          color: #b3b3b3;
+        }
+
+        &.active {
+          color: white;
+          font-weight: 700;
+          position: relative;
+
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e50914;
+          }
+        }
+      }
+    }
+  }
+
+  .rightSection {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    .searchForm {
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      overflow: hidden;
+      max-width: 0;
+      opacity: 0;
+      transition: all 0.3s ease;
+
+      &.show {
+        max-width: 300px;
+        opacity: 1;
+        padding: 0.25rem 0.5rem;
+      }
+
+      .searchInput {
+        background: transparent;
+        border: none;
+        color: white;
+        padding: 0.5rem;
+        font-size: 0.9rem;
+        width: 200px;
+        outline: none;
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.7);
+        }
+      }
+
+      .searchSubmit {
+        background: transparent;
+        border: none;
+        color: white;
+        cursor: pointer;
+        padding: 0.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+          color: #e50914;
+        }
+      }
+    }
+
+    .searchButton,
+    .iconButton {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s;
+
+      &:hover {
+        color: #e50914;
+      }
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      padding: 0.25rem;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+
+        .caret {
+          transform: rotate(180deg);
+        }
+      }
+
+      .profileImage {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 4px;
+        object-fit: cover;
+      }
+
+      .caret {
+        color: white;
+        font-size: 0.8rem;
+        transition: transform 0.3s;
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: #141414;
+  color: white;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.content {
+  padding: 0 4%;
+  margin-top: -5rem;
+  position: relative;
+  z-index: 10;
+
+  @media (max-width: 768px) {
+    margin-top: 0;
+    padding-top: 2rem;
+  }
+}
+
+.carousels-section {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding-bottom: 3rem;
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 5px;
+
+  &:hover {
+    background: #555;
+  }
+}
+
+// Focus styles for accessibility
+:focus {
+  outline: 2px solid #e50914;
+  outline-offset: 2px;
+}
+
+// Loading animation
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.loading-shimmer {
+  background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+// Responsive adjustments
+@media (max-width: 1024px) {
+  .content {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 0 2%;
+  }
+}
